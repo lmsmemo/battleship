@@ -19,16 +19,16 @@ void main() {
   });
 
   test('debe lanzar CaracterInvalidoExcepcion si tiene caracteres especiales', () {
-    expect(() => Nombre('Memo@'), throwsA(isA<CaracterInvalidoExcepcion>()));
+    expect(() => Nombre('Memo@'), throwsA(isA<CaracterNoPermitidoExcepcion>()));
     
   });
 
   test('debe lanzar CaracterInvalidoExcepcion si tiene espacios', () {
-    expect(() => Nombre('José Ángel'), throwsA(isA<CaracterInvalidoExcepcion>()));
+    expect(() => Nombre('José Ángel'), throwsA(isA<CaracterNoPermitidoExcepcion>()));
   });
 
    test('no debe aceptar nombre que empiece con numero', () {
-    expect(() => Nombre('0memo'), throwsA(isA<CaracterInvalidoExcepcion>()));
+    expect(() => Nombre('0memo'), throwsA(isA<CaracterNoPermitidoExcepcion>()));
     
   });
 }

@@ -1,27 +1,55 @@
 class Nombre {
-  late String candidato;
+  late String valor;
 
-  Nombre(String c) {
-    if (c.length < LongitudMinimaPermitida) {
+  Nombre(String texto) {
+    //  Tamaño permitido
+    if (texto.length < Limite_Minimo) {
       throw LongitudMinimaExcepcion();
     }
-    if (c.length > LongitudMaximaPermitida) {
+    if (texto.length > Limite_Maximo) {
       throw LongitudMaximaExcepcion();
     }
 
-    
-    final regex = RegExp(r'^(?![0-9])[a-zA-ZáéíóúÁÉÍÓÚñÑ]+$');
-    if (!regex.hasMatch(c)) {
-      throw CaracterInvalidoExcepcion();
+    // Solo caracteres del alfabeto permitido
+    if (!contieneSoloPermitidos(texto)) {
+      throw CaracterNoPermitidoExcepcion();
     }
 
-    candidato = c;
+    // El primer símbolo no puede ser numérico
+    if (!primerSimboloValido(texto)) {
+      throw CaracterNoPermitidoExcepcion();
+    }
+
+    valor = texto;
+  }
+
+  bool primerSimboloValido(String s) {
+    final inicio = s[0];
+    return !DIGITOS.contains(inicio);
+  }
+
+  bool contieneSoloPermitidos(String s) {
+    final permitidos = Letras_Permitidas.split('').toSet();
+    final actuales = s.split('').toSet();
+    return actuales.difference(permitidos).isEmpty;
   }
 }
 
-const LongitudMinimaPermitida = 5;
-const LongitudMaximaPermitida = 15;
+// Conjuntos/base con nombres distintos
+const Limite_Minimo = 5;
+const Limite_Maximo = 15;
 
+const DIGITOS = {
+  '0','1','2','3','4','5','6','7','8','9',
+};
+
+
+const Letras_Permitidas =
+    'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+    'abcdefghijklmnopqrstuvwxyz'
+    'ñÑáéíóúÁÉÍÓÚ';
+
+// Excepciones
 class LongitudMinimaExcepcion extends Error {}
 class LongitudMaximaExcepcion extends Error {}
-class CaracterInvalidoExcepcion extends Error {}
+class CaracterNoPermitidoExcepcion extends Error {}
