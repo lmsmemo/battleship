@@ -2,7 +2,6 @@ class Nombre {
   late String valor;
 
   Nombre(String texto) {
-    //  Tamaño permitido
     if (texto.length < Limite_Minimo) {
       throw LongitudMinimaExcepcion();
     }
@@ -10,12 +9,10 @@ class Nombre {
       throw LongitudMaximaExcepcion();
     }
 
-    // Solo caracteres del alfabeto permitido
     if (!contieneSoloPermitidos(texto)) {
       throw CaracterNoPermitidoExcepcion();
     }
 
-    // El primer símbolo no puede ser numérico
     if (!primerSimboloValido(texto)) {
       throw CaracterNoPermitidoExcepcion();
     }
@@ -35,21 +32,14 @@ class Nombre {
   }
 }
 
-// Conjuntos/base con nombres distintos
 const Limite_Minimo = 5;
 const Limite_Maximo = 15;
 
-const DIGITOS = {
-  '0','1','2','3','4','5','6','7','8','9',
-};
-
+const DIGITOS = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'};
 
 const Letras_Permitidas =
-    'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-    'abcdefghijklmnopqrstuvwxyz'
-    'ñÑáéíóúÁÉÍÓÚ';
+    'ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyzñÑáéíóúÁÉÍÓÚ';
 
-// Excepciones
 class LongitudMinimaExcepcion extends Error {}
 class LongitudMaximaExcepcion extends Error {}
 class CaracterNoPermitidoExcepcion extends Error {}
