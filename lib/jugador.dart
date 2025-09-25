@@ -1,7 +1,7 @@
-import 'Nombre.dart';
+import 'nombre.dart';
 import 'partida.dart';
 
 class Jugador {
-  late Nombre nombre;
+  final Nombre nombre;
   Jugador(this.nombre);
-} 
+}

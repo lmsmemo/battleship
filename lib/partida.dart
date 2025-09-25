@@ -2,7 +2,7 @@ enum Estado { creada, iniciada, terminada }
 
 class Partida {
   late Estado estado;
-  Partida(){
+  Partida() {
     estado = Estado.creada;
   }
 }

@@ -8,15 +8,12 @@ class Nombre {
     if (texto.length > Limite_Maximo) {
       throw LongitudMaximaExcepcion();
     }
-
     if (!contieneSoloPermitidos(texto)) {
       throw CaracterNoPermitidoExcepcion();
     }
-
     if (!primerSimboloValido(texto)) {
       throw CaracterNoPermitidoExcepcion();
     }
-
     valor = texto;
   }
 
@@ -35,7 +32,7 @@ class Nombre {
 const Limite_Minimo = 5;
 const Limite_Maximo = 15;
 
-const DIGITOS = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'};
+const DIGITOS = {'0','1','2','3','4','5','6','7','8','9'};
 
 const Letras_Permitidas =
     'ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyzñÑáéíóúÁÉÍÓÚ';
