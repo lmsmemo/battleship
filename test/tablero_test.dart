@@ -1,5 +1,6 @@
 // lib/tablero.dart
-import 'package:battleship/tablero.dart';
+
+import 'package:battleship/flotilla.dart';
 
 class FueraDeTableroExcepcion implements Exception {}
 class SolapamientoExcepcion implements Exception {}
